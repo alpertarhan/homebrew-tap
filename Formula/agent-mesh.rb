@@ -18,7 +18,6 @@ class AgentMesh < Formula
   def install
     ldflags = "-s -w -X main.version=#{version}"
     system "go", "build", *std_go_args(ldflags:, output: bin/"agm"), "./cmd/agm"
-    system "go", "build", *std_go_args(ldflags:, output: bin/"agm-studio"), "./cmd/agm-studio"
   end
 
   def caveats
@@ -27,6 +26,5 @@ class AgentMesh < Formula
 
   test do
     assert_equal version.to_s, shell_output("#{bin}/agm version").strip
-    assert_match "not installed", shell_output("#{bin}/agm status")
   end
 end
