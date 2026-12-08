@@ -6,6 +6,13 @@ class AgentMesh < Formula
   license "MIT"
   head "https://github.com/alpertarhan/agent-mesh.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/alpertarhan/homebrew-tap/releases/download/agent-mesh-1.2.1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "32f4e6e21c2c63bfb7eb5f9e08e35c7784add9ca88f59d19b4f13b32465d958d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "392969dc549a91e643149e9bf4c90d5dd2ca8819bd1b14e10c0fcdd8caa55ac5"
+    sha256 cellar: :any,                 x86_64_linux:  "1efecc42907c3d2c1328e3a2303b0bb43fb6ab0412081afeec477d011276c04f"
+  end
+
   depends_on "go" => :build
 
   def install
